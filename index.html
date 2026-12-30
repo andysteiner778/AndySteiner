@@ -179,6 +179,14 @@
     display: flex; align-items: center; justify-content: center;
   }
   .media-slot.ready iframe { display: block; width: 100%; height: 420px; border: 0; }
+  /* Phones: Drive's player controls cover a small frame, so show a picture that opens the video full screen. */
+  .media-slot .video-thumb { display: none; position: relative; }
+  .media-slot.ready .video-thumb img { display: block; width: 100%; height: 420px; object-fit: cover; object-position: top; }
+  .video-thumb span { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); background: rgba(0,0,0,0.78); color: #fff; font-size: 0.85rem; padding: 8px 14px; border-radius: 999px; white-space: nowrap; }
+  @media (max-width: 700px) {
+    .media-slot.ready iframe.drive-video { display: none; }
+    .media-slot .video-thumb { display: block; }
+  }
   .media-slot.ready img { display: block; width: 100%; height: auto; }
   .card-links { display: flex; gap: 14px; font-size: 0.85rem; margin-top: auto; }
   .stack { color: var(--text-dim); font-size: 0.78rem; }
@@ -310,7 +318,11 @@
       <p>Engineered a Fiji/ImageJ macro that automates DAPI nuclei counting on fluorescent brain slices for pediatric hypoxic-ischemic encephalopathy (HIE) research in a ferret model, replacing hand counting that took 10&ndash;20 hours per study. The macro batch-walks folder trees, applies fluorescence thresholding (Otsu for multicolor images), runs watershed to split touching nuclei, then counts by size and circularity.</p>
       <p>Validated against historic hand-counted data using linear regression and Bland-Altman. On single-channel term slices the macro matched human counts at <strong>R&sup2; = 0.9965</strong>, mean difference &minus;7.97 cells (95% CI &minus;25.96 to 10.02). On harder multicolor preterm slices agreement dropped to <strong>R&sup2; = 0.6904</strong> with a much wider CI, which set the boundary on where the tool can be trusted. First author on the resulting poster at the 2024 UW Undergraduate Research Symposium.</p>
       <div class="media-slot ready">
-        <iframe src="https://drive.google.com/file/d/1u4lyJbJ6CnF3E3EfNzXKlI0EuS7g4QBl/preview" allow="autoplay" allowfullscreen></iframe>
+        <iframe class="drive-video" loading="lazy" src="https://drive.google.com/file/d/1u4lyJbJ6CnF3E3EfNzXKlI0EuS7g4QBl/preview" allow="autoplay" allowfullscreen></iframe>
+        <a class="video-thumb" href="https://drive.google.com/file/d/1u4lyJbJ6CnF3E3EfNzXKlI0EuS7g4QBl/view" target="_blank" rel="noopener">
+          <img src="assets/cell_counter_video_thumb.jpg" alt="Screen recording of the cell counting macro running in ImageJ" loading="lazy">
+          <span>&#9654; Watch the demo video</span>
+        </a>
       </div>
       <div class="media-slot ready" style="margin-top:12px;">
         <a href="assets/urs_poster_cell_counting.pdf" target="_blank" rel="noopener" aria-label="Open the full research poster as a PDF">
