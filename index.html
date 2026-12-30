@@ -299,67 +299,6 @@
 
   <div class="projects" id="projectGrid">
 
-    <!-- Fiji Cell Counter — VERIFIED REAL -->
-    <article class="card" data-cat="cv">
-      <div class="card-tags">
-        <span class="tag status-live">Verified &amp; Live</span>
-        <span class="tag">Computer Vision</span>
-        <span class="tag">Bio-Image Automation</span>
-      </div>
-      <h3>Automated Fluorescent Cell Counter (DAPI)</h3>
-      <p>Engineered a Fiji/ImageJ macro that automates DAPI nuclei counting on fluorescent brain slices for pediatric hypoxic-ischemic encephalopathy (HIE) research in a ferret model, replacing hand counting that took 10&ndash;20 hours per study. The macro batch-walks folder trees, applies fluorescence thresholding (Otsu for multicolor images), runs watershed to split touching nuclei, then counts by size and circularity.</p>
-      <p>Validated against historic hand-counted data using linear regression and Bland-Altman. On single-channel term slices the macro matched human counts at <strong>R&sup2; = 0.9965</strong>, mean difference &minus;7.97 cells (95% CI &minus;25.96 to 10.02). On harder multicolor preterm slices agreement dropped to <strong>R&sup2; = 0.6904</strong> with a much wider CI, which set the boundary on where the tool can be trusted. First author on the resulting poster at the 2024 UW Undergraduate Research Symposium.</p>
-      <div class="media-slot ready">
-        <iframe src="https://drive.google.com/file/d/1u4lyJbJ6CnF3E3EfNzXKlI0EuS7g4QBl/preview" allow="autoplay" allowfullscreen></iframe>
-      </div>
-      <div class="media-slot ready" style="margin-top:12px;">
-        <a href="assets/urs_poster_cell_counting.pdf" target="_blank" rel="noopener" aria-label="Open the full research poster as a PDF">
-          <img src="assets/urs_poster_cell_counting_web.jpg" alt="Research poster titled Evaluating the Effectiveness of an Automated Cell Counting Program, showing the ImageJ macro workflow, example thresholded and watershed brain slice images, and Bland-Altman and linear regression plots comparing macro counts to hand counts." loading="lazy" width="1600" height="1280" style="width:100%;height:auto;display:block;">
-        </a>
-      </div>
-      <div class="stack">Fiji / ImageJ Macro &bull; Bio-Formats &bull; Otsu Thresholding &bull; Watershed &bull; Bland-Altman</div>
-      <div class="card-links">
-        <a href="https://drive.google.com/file/d/1u4lyJbJ6CnF3E3EfNzXKlI0EuS7g4QBl/view" target="_blank" rel="noopener">Watch Full Demo Video</a>
-        <a href="assets/urs_poster_cell_counting.pdf" target="_blank" rel="noopener">Research Poster (PDF)</a>
-        <a href="code.html?project=cellcounter">View Code &rarr;</a>
-      </div>
-    </article>
-
-    <!-- FALCON benchmark - scores are EvalAI held-out results; ranks read from the public leaderboard -->
-    <article class="card" data-cat="neuro">
-      <div class="card-tags">
-        <span class="tag status-progress">Competing &mdash; In Progress</span>
-        <span class="tag">Neural Decoding</span>
-        <span class="tag">Brain-Computer Interfaces</span>
-      </div>
-      <h3>FALCON: Decoding Brain Signals That Keep Working on Later Days</h3>
-      <p><a href="https://snel-repo.github.io/falcon/" target="_blank" rel="noopener">FALCON</a> is a public benchmark for turning brain recordings into handwriting, movement and birdsong. The hard part is that the signals shift from one day to the next, so a decoder is scored on later sessions after seeing only a very short calibration recording.</p>
-      <div class="results">
-        <div class="result top">
-          <div class="result-rank">Ranked 3rd</div>
-          <div class="result-num">0.0607</div>
-          <div class="result-label">Handwriting (H2): word error rate, lower is better</div>
-        </div>
-        <div class="result top">
-          <div class="result-rank">Ranked 4th</div>
-          <div class="result-num">0.5732</div>
-          <div class="result-label">Finger control (M2): R&sup2;, higher is better</div>
-        </div>
-        <div class="result minor">
-          <div class="result-num">0.7111</div>
-          <div class="result-label">Human arm and hand (H1): R&sup2;, higher is better. Private submission, working on new models</div>
-        </div>
-        <div class="result minor">
-          <div class="result-num">0.6498</div>
-          <div class="result-label">Monkey muscle activity (M1): R&sup2;, higher is better. Private submission, working on new models</div>
-        </div>
-      </div>
-      <p style="font-size:0.8rem;">All four are scores on held-out later sessions, returned by EvalAI. Ranks are from the <a href="https://eval.ai/web/challenges/challenge-page/2319/overview" target="_blank" rel="noopener">public leaderboard</a> as of December 29, 2026. Private submissions are not listed there, so they have no rank.</p>
-      <p><strong>What I built:</strong> ensembles of neural networks that adapt to each new recording day from a short calibration set, packaged to run offline on the benchmark's servers. For handwriting, language models help turn the decoded characters into sentences.</p>
-      <p><strong>Working on now:</strong> other models, above all for the human arm and monkey muscle tasks, and closing the gap to the top of the finger-control and handwriting boards.</p>
-      <div class="stack">Python &bull; PyTorch &bull; KenLM / GPT-2 &bull; Docker &bull; EvalAI</div>
-    </article>
-
     <!-- Meta TRIBE v2 — real model run on a pre-registered stimulus -->
     <article class="card" data-cat="neuro">
       <div class="card-tags">
@@ -410,6 +349,67 @@
       <div class="stack">Meta TRIBE v2 (CC-BY-NC-4.0) &bull; PyTorch &bull; fsaverage5 &bull; Schaefer-1000 / Yeo-7 &bull; ridge decoding &bull; nilearn &bull; Algonauts fMRI</div>
       <div class="card-links">
         <a href="code.html?project=tribe">View Code &rarr;</a>
+      </div>
+    </article>
+
+    <!-- FALCON benchmark - scores are EvalAI held-out results; ranks read from the public leaderboard -->
+    <article class="card" data-cat="neuro">
+      <div class="card-tags">
+        <span class="tag status-progress">Competing &mdash; In Progress</span>
+        <span class="tag">Neural Decoding</span>
+        <span class="tag">Brain-Computer Interfaces</span>
+      </div>
+      <h3>FALCON: Decoding Brain Signals That Keep Working on Later Days</h3>
+      <p><a href="https://snel-repo.github.io/falcon/" target="_blank" rel="noopener">FALCON</a> is a public benchmark for turning brain recordings into handwriting, movement and birdsong. The hard part is that the signals shift from one day to the next, so a decoder is scored on later sessions after seeing only a very short calibration recording.</p>
+      <div class="results">
+        <div class="result top">
+          <div class="result-rank">Ranked 3rd</div>
+          <div class="result-num">0.0607</div>
+          <div class="result-label">Handwriting (H2): word error rate, lower is better</div>
+        </div>
+        <div class="result top">
+          <div class="result-rank">Ranked 4th</div>
+          <div class="result-num">0.5732</div>
+          <div class="result-label">Finger control (M2): R&sup2;, higher is better</div>
+        </div>
+        <div class="result minor">
+          <div class="result-num">0.7111</div>
+          <div class="result-label">Human arm and hand (H1): R&sup2;, higher is better. Private submission, working on new models</div>
+        </div>
+        <div class="result minor">
+          <div class="result-num">0.6498</div>
+          <div class="result-label">Monkey muscle activity (M1): R&sup2;, higher is better. Private submission, working on new models</div>
+        </div>
+      </div>
+      <p style="font-size:0.8rem;">All four are scores on held-out later sessions, returned by EvalAI. Ranks are from the <a href="https://eval.ai/web/challenges/challenge-page/2319/overview" target="_blank" rel="noopener">public leaderboard</a> as of December 29, 2026. Private submissions are not listed there, so they have no rank.</p>
+      <p><strong>What I built:</strong> ensembles of neural networks that adapt to each new recording day from a short calibration set, packaged to run offline on the benchmark's servers. For handwriting, language models help turn the decoded characters into sentences.</p>
+      <p><strong>Working on now:</strong> other models, above all for the human arm and monkey muscle tasks, and closing the gap to the top of the finger-control and handwriting boards.</p>
+      <div class="stack">Python &bull; PyTorch &bull; KenLM / GPT-2 &bull; Docker &bull; EvalAI</div>
+    </article>
+
+    <!-- Fiji Cell Counter — VERIFIED REAL -->
+    <article class="card" data-cat="cv">
+      <div class="card-tags">
+        <span class="tag status-live">Verified &amp; Live</span>
+        <span class="tag">Computer Vision</span>
+        <span class="tag">Bio-Image Automation</span>
+      </div>
+      <h3>Automated Fluorescent Cell Counter (DAPI)</h3>
+      <p>Engineered a Fiji/ImageJ macro that automates DAPI nuclei counting on fluorescent brain slices for pediatric hypoxic-ischemic encephalopathy (HIE) research in a ferret model, replacing hand counting that took 10&ndash;20 hours per study. The macro batch-walks folder trees, applies fluorescence thresholding (Otsu for multicolor images), runs watershed to split touching nuclei, then counts by size and circularity.</p>
+      <p>Validated against historic hand-counted data using linear regression and Bland-Altman. On single-channel term slices the macro matched human counts at <strong>R&sup2; = 0.9965</strong>, mean difference &minus;7.97 cells (95% CI &minus;25.96 to 10.02). On harder multicolor preterm slices agreement dropped to <strong>R&sup2; = 0.6904</strong> with a much wider CI, which set the boundary on where the tool can be trusted. First author on the resulting poster at the 2024 UW Undergraduate Research Symposium.</p>
+      <div class="media-slot ready">
+        <iframe src="https://drive.google.com/file/d/1u4lyJbJ6CnF3E3EfNzXKlI0EuS7g4QBl/preview" allow="autoplay" allowfullscreen></iframe>
+      </div>
+      <div class="media-slot ready" style="margin-top:12px;">
+        <a href="assets/urs_poster_cell_counting.pdf" target="_blank" rel="noopener" aria-label="Open the full research poster as a PDF">
+          <img src="assets/urs_poster_cell_counting_web.jpg" alt="Research poster titled Evaluating the Effectiveness of an Automated Cell Counting Program, showing the ImageJ macro workflow, example thresholded and watershed brain slice images, and Bland-Altman and linear regression plots comparing macro counts to hand counts." loading="lazy" width="1600" height="1280" style="width:100%;height:auto;display:block;">
+        </a>
+      </div>
+      <div class="stack">Fiji / ImageJ Macro &bull; Bio-Formats &bull; Otsu Thresholding &bull; Watershed &bull; Bland-Altman</div>
+      <div class="card-links">
+        <a href="https://drive.google.com/file/d/1u4lyJbJ6CnF3E3EfNzXKlI0EuS7g4QBl/view" target="_blank" rel="noopener">Watch Full Demo Video</a>
+        <a href="assets/urs_poster_cell_counting.pdf" target="_blank" rel="noopener">Research Poster (PDF)</a>
+        <a href="code.html?project=cellcounter">View Code &rarr;</a>
       </div>
     </article>
 
