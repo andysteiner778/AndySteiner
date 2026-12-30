@@ -183,6 +183,14 @@
   .card-links { display: flex; gap: 14px; font-size: 0.85rem; margin-top: auto; }
   .stack { color: var(--text-dim); font-size: 0.78rem; }
 
+  .results { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .result { background: #0e1524; border: 1px solid var(--border); border-radius: 10px; padding: 12px; }
+  .result.top { border-color: rgba(56,189,248,0.55); text-align: center; }
+  .result-rank { color: var(--low); font-weight: 700; font-size: 0.85rem; }
+  .result-num { font-family: "Space Grotesk", Inter, sans-serif; font-weight: 700; font-size: 1.6rem; color: var(--accent); }
+  .result.minor .result-num { font-size: 1.05rem; color: var(--text); }
+  .result-label { color: var(--text-dim); font-size: 0.76rem; }
+
   .narr-demo { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px,1fr)); gap: 16px; }
   .narr-col { background: #0e1524; border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
   .narr-col h4 { margin: 0 0 4px; font-size: 0.95rem; }
@@ -249,7 +257,7 @@
       <a href="#experience">Experience</a>
       <a href="#skills">Skills</a>
       <a href="#contact">Get In Touch</a>
-      <a href="https://github.com/Andayyyyy" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://github.com/andysteiner778" target="_blank" rel="noopener">GitHub</a>
     </div>
     <button class="hamburger" id="hamburger" aria-label="Toggle navigation">&#9776;</button>
   </nav>
@@ -315,6 +323,41 @@
         <a href="assets/urs_poster_cell_counting.pdf" target="_blank" rel="noopener">Research Poster (PDF)</a>
         <a href="code.html?project=cellcounter">View Code &rarr;</a>
       </div>
+    </article>
+
+    <!-- FALCON benchmark - scores are EvalAI held-out results; ranks read from the public leaderboard -->
+    <article class="card" data-cat="neuro">
+      <div class="card-tags">
+        <span class="tag status-progress">Competing &mdash; In Progress</span>
+        <span class="tag">Neural Decoding</span>
+        <span class="tag">Brain-Computer Interfaces</span>
+      </div>
+      <h3>FALCON: Decoding Brain Signals That Keep Working on Later Days</h3>
+      <p><a href="https://snel-repo.github.io/falcon/" target="_blank" rel="noopener">FALCON</a> is a public benchmark for turning brain recordings into handwriting, movement and birdsong. The hard part is that the signals shift from one day to the next, so a decoder is scored on later sessions after seeing only a very short calibration recording.</p>
+      <div class="results">
+        <div class="result top">
+          <div class="result-rank">Ranked 3rd</div>
+          <div class="result-num">0.0607</div>
+          <div class="result-label">Handwriting (H2): word error rate, lower is better</div>
+        </div>
+        <div class="result top">
+          <div class="result-rank">Ranked 4th</div>
+          <div class="result-num">0.5732</div>
+          <div class="result-label">Finger control (M2): R&sup2;, higher is better</div>
+        </div>
+        <div class="result minor">
+          <div class="result-num">0.7111</div>
+          <div class="result-label">Human arm and hand (H1): R&sup2;, higher is better. Private submission, working on new models</div>
+        </div>
+        <div class="result minor">
+          <div class="result-num">0.6498</div>
+          <div class="result-label">Monkey muscle activity (M1): R&sup2;, higher is better. Private submission, working on new models</div>
+        </div>
+      </div>
+      <p style="font-size:0.8rem;">All four are scores on held-out later sessions, returned by EvalAI. Ranks are from the <a href="https://eval.ai/web/challenges/challenge-page/2319/overview" target="_blank" rel="noopener">public leaderboard</a> as of December 29, 2026. Private submissions are not listed there, so they have no rank.</p>
+      <p><strong>What I built:</strong> ensembles of neural networks that adapt to each new recording day from a short calibration set, packaged to run offline on the benchmark's servers. For handwriting, language models help turn the decoded characters into sentences.</p>
+      <p><strong>Working on now:</strong> other models, above all for the human arm and monkey muscle tasks, and closing the gap to the top of the finger-control and handwriting boards.</p>
+      <div class="stack">Python &bull; PyTorch &bull; KenLM / GPT-2 &bull; Docker &bull; EvalAI</div>
     </article>
 
     <!-- Meta TRIBE v2 — real model run on a pre-registered stimulus -->
@@ -648,7 +691,7 @@
 <section id="contact" class="container">
   <h2>Let's Connect</h2>
   <p class="section-lede" style="margin:0 auto 8px;">Interested in collaborating on neural engineering, computer vision projects, or biotech operations? Feel free to reach out directly.</p>
-  <p><a href="mailto:andysteiner778@gmail.com">andysteiner778@gmail.com</a> &bull; <a href="tel:+18582394210">(858) 239-4210</a> &bull; <a href="http://linkedin.com/in/andreas-steiner-5198b8225" target="_blank" rel="noopener">LinkedIn</a> &bull; <a href="https://github.com/Andayyyyy" target="_blank" rel="noopener">GitHub</a></p>
+  <p><a href="mailto:andysteiner778@gmail.com">andysteiner778@gmail.com</a> &bull; <a href="tel:+18582394210">(858) 239-4210</a> &bull; <a href="http://linkedin.com/in/andreas-steiner-5198b8225" target="_blank" rel="noopener">LinkedIn</a> &bull; <a href="https://github.com/andysteiner778" target="_blank" rel="noopener">GitHub</a></p>
 </section>
 </main>
 
