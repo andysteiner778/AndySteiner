@@ -273,7 +273,7 @@
   </p>
   <div class="cta-row">
     <a href="#projects" class="btn btn-primary">Explore Projects</a>
-    <a href="assets/Andreas_Steiner_Resume_2026-12.pdf" target="_blank" rel="noopener" class="btn btn-ghost">View Full Resume</a>
+    <a href="assets/Andreas_Steiner_Resume_2027-01.pdf" target="_blank" rel="noopener" class="btn btn-ghost">View Full Resume</a>
   </div>
   <div class="stats">
     <div class="stat"><div class="stat-num">90%+</div><div class="stat-label">Faster Cell Counting</div></div>
@@ -336,6 +336,11 @@
       <p><a href="https://snel-repo.github.io/falcon/" target="_blank" rel="noopener">FALCON</a> is a public benchmark for turning brain recordings into handwriting, movement and birdsong. The hard part is that the signals shift from one day to the next, so a decoder is scored on later sessions after seeing only a very short calibration recording.</p>
       <div class="results">
         <div class="result top">
+          <div class="result-rank">Ranked 1st</div>
+          <div class="result-num">0.7777</div>
+          <div class="result-label">Human arm and hand (H1): R&sup2;, higher is better</div>
+        </div>
+        <div class="result top">
           <div class="result-rank">Ranked 3rd</div>
           <div class="result-num">0.0607</div>
           <div class="result-label">Handwriting (H2): word error rate, lower is better</div>
@@ -346,17 +351,13 @@
           <div class="result-label">Finger control (M2): R&sup2;, higher is better</div>
         </div>
         <div class="result minor">
-          <div class="result-num">0.7111</div>
-          <div class="result-label">Human arm and hand (H1): R&sup2;, higher is better. Private submission, working on new models</div>
-        </div>
-        <div class="result minor">
           <div class="result-num">0.6498</div>
           <div class="result-label">Monkey muscle activity (M1): R&sup2;, higher is better. Private submission, working on new models</div>
         </div>
       </div>
-      <p style="font-size:0.8rem;">All four are scores on held-out later sessions, returned by EvalAI. Ranks are from the <a href="https://eval.ai/web/challenges/challenge-page/2319/overview" target="_blank" rel="noopener">public leaderboard</a> as of December 29, 2026. Private submissions are not listed there, so they have no rank.</p>
+      <p style="font-size:0.8rem;">All four are scores on held-out later sessions, returned by EvalAI. Ranks are from the <a href="https://eval.ai/web/challenges/challenge-page/2319/overview" target="_blank" rel="noopener">public leaderboard</a> as of January 1, 2027. Private submissions are not listed there, so they have no rank.</p>
       <p><strong>What I built:</strong> ensembles of neural networks that adapt to each new recording day from a short calibration set, packaged to run offline on the benchmark's servers. For handwriting, language models help turn the decoded characters into sentences.</p>
-      <p><strong>Working on now:</strong> other models, above all for the human arm and monkey muscle tasks, and closing the gap to the top of the finger-control and handwriting boards.</p>
+      <p><strong>Working on now:</strong> other models, above all for the monkey muscle task, closing the gap to the top of the finger-control and handwriting boards, and holding first place on the human arm task.</p>
       <div class="stack">Python &bull; PyTorch &bull; KenLM / GPT-2 &bull; Docker &bull; EvalAI</div>
     </article>
 
